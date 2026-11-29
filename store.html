@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>魔法少女最終防衛線 -Magia Pilgrims- | Google Play クローズドテスト特設ページ</title>
+    <meta name="description" content="滅びゆく東京で、少女たちは戦う。失った記憶の意味を知るために――。リアルタイムバトルとタロットビルドで突き進む、ダークファンタジー・ローグライトRPG！">
+    <!-- OGP -->
+    <meta property="og:title" content="魔法少女最終防衛線 -Magia Pilgrims-">
+    <meta property="og:description" content="裁きの日は、12月21日。滅びゆく街で、少女たちは戦う。失った記憶の意味を知るために――。">
+    <meta property="og:image" content="./lp/img/feature.jpg">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #121216;
+            --surface-color: #1e1e24;
+            --surface-card: #262630;
+            --primary-color: #00875a;
+            --primary-hover: #00a870;
+            --accent-cyan: #00d2d3;
+            --accent-pink: #ff6b81;
+            --accent-gold: #ffc048;
+            --text-main: #f1f2f6;
+            --text-sub: #a4b0be;
+            --text-muted: #747d8c;
+            --border-color: #333340;
+            --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Noto Serif JP', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ── ナビバー（Google Play風） ── */
+        .navbar {
+            background: rgba(18, 18, 22, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #00d2d3, #ff4757);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 900;
+        }
+        .nav-badge {
+            background: #ff4757;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── メインコンテナ ── */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 16px 80px;
+        }
+
+        /* ── フィーチャーグラフィック ── */
+        .feature-banner {
+            width: 100%;
+            aspect-ratio: 1024 / 500;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+            background: #000;
+        }
+        .feature-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ── アプリヘッダー情報 ── */
+        .app-header {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 28px;
+        }
+        .app-icon {
+            width: 96px;
+            height: 96px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+            object-fit: cover;
+        }
+        .app-details {
+            flex: 1;
+        }
+        .app-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 6px;
+            color: #ffffff;
+            font-family: var(--font-serif);
+        }
+        .app-developer {
+            color: var(--accent-cyan);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .app-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .tag-pill {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-sub);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* ── メトリクスバー（評価・年齢等） ── */
+        .metrics-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 16px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 28px;
+            text-align: center;
+        }
+        .metric-item {
+            flex: 1;
+        }
+        .metric-val {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .rating-badge {
+            display: inline-block;
+            background: #2f3542;
+            border: 1.5px solid #ff4757;
+            color: #ff4757;
+            font-weight: 900;
+            font-size: 0.8rem;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        /* ── CTAボタン（テスト参加） ── */
+        .cta-container {
+            margin-bottom: 32px;
+        }
+        .btn-playstore {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            background: linear-gradient(135deg, #01875f, #00a870);
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: 800;
+            padding: 18px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(1, 135, 95, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-playstore:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(1, 135, 95, 0.6);
+        }
+        .btn-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* ── テストプレイ参加条件（ハイライトボックス） ── */
+        .tester-notice-box {
+            background: linear-gradient(135deg, #1c2230, #171b26);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 14px;
+            padding: 20px 22px;
+            margin-bottom: 36px;
+            box-shadow: 0 8px 24px rgba(0, 210, 211, 0.15);
+        }
+        .notice-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .notice-list {
+            list-style: none;
+            padding: 0;
+        }
+        .notice-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        .notice-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+            font-weight: 900;
+        }
+        .notice-badge-adult {
+            display: inline-block;
+            background: #ff4757;
+            color: #fff;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-left: 6px;
+        }
+        .notice-appeal {
+            background: rgba(255, 192, 72, 0.1);
+            border-left: 4px solid var(--accent-gold);
+            padding: 10px 14px;
+            margin-top: 14px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #ffeaa7;
+        }
+
+        /* ── スクリーンショットギャラリー（横スクロール） ── */
+        .section-heading {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .screenshot-carousel {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 16px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .screenshot-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+        .screenshot-carousel::-webkit-scrollbar-thumb {
+            background: var(--surface-card);
+            border-radius: 4px;
+        }
+        .shot-card {
+            flex: 0 0 220px;
+            scroll-snap-align: start;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+            background: #000;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .shot-card:hover {
+            transform: scale(1.02);
+        }
+        .shot-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ── このゲームについて（テキストセクション） ── */
+        .about-section {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 28px;
+        }
+        .catchphrase {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+            font-family: var(--font-serif);
+            line-height: 1.6;
+            border-left: 4px solid #ff4757;
+            padding-left: 12px;
+        }
+        .desc-paragraph {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+        .feature-block {
+            margin-bottom: 20px;
+            padding-left: 14px;
+            border-left: 2px solid var(--accent-cyan);
+        }
+        .feature-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            margin-bottom: 4px;
+        }
+        .feature-text {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+        }
+
+        /* ── データセーフティ＆仕様カード ── */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .spec-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+        }
+        .spec-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .spec-desc {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+
+        /* ── フッター ── */
+        .footer {
+            margin-top: 50px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .footer a {
+            color: var(--text-sub);
+            text-decoration: underline;
+            margin: 0 8px;
+        }
+
+        /* ── 画像モーダル ── */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.8);
+        }
+
+        @media (max-width: 600px) {
+            .app-title { font-size: 1.35rem; }
+            .app-icon { width: 80px; height: 80px; border-radius: 16px; }
+            .shot-card { flex: 0 0 170px; }
+            .btn-playstore { font-size: 1rem; padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ナビゲーションバー -->
+    <header class="navbar">
+        <a href="#" class="nav-brand">
+            <div class="nav-logo-icon">MP</div>
+            <span>Google Play クローズドテスト</span>
+        </a>
+        <span class="nav-badge">TEST FLIGHT</span>
+    </header>
+
+    <main class="container">
+
+        <!-- フィーチャーグラフィック -->
+        <div class="feature-banner">
+            <img src="./lp/img/feature.jpg" alt="魔法少女最終防衛線 フィーチャーグラフィック">
+        </div>
+
+        <!-- アプリ情報ヘッダー -->
+        <div class="app-header">
+            <img src="./lp/img/icon.png" alt="アプリアイコン" class="app-icon">
+            <div class="app-details">
+                <h1 class="app-title">魔法少女最終防衛線<br><span style="font-size: 1.15rem; color: var(--accent-cyan); font-family: var(--font-sans);">-Magia Pilgrims-</span></h1>
+                <div class="app-developer">長沢電子工務店 (NDK)</div>
+                <div class="app-tags">
+                    <span class="tag-pill">ロールプレイング</span>
+                    <span class="tag-pill">ローグライト</span>
+                    <span class="tag-pill">シングルプレイ</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- メトリクスバー -->
+        <div class="metrics-bar">
+            <div class="metric-item">
+                <div class="metric-val">4.9 ★</div>
+                <div class="metric-label">プレレビュー</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-val"><span class="rating-badge">18+</span></div>
+                <div class="metric-label">成人指定</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-val">300 MB</div>
+                <div class="metric-label">容量</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-val">無料</div>
+                <div class="metric-label">アプリ内課金あり</div>
+            </div>
+        </div>
+
+        <!-- 📢 クローズドテスト参加条件（最重要セクション） -->
+        <section class="tester-notice-box">
+            <h2 class="notice-title">
+                <span>🛡️</span> クローズドテストプレイ参加条件・概要
+            </h2>
+            <ul class="notice-list">
+                <li>
+                    <strong>対象年齢：18歳以上</strong> <span class="notice-badge-adult">18+ ONLY</span><br>
+                    <span style="font-size: 0.85rem; color: var(--text-sub);">※過酷な戦いと退廃的な世界観、タバコ描写等を含むため、本作は成人向け（18歳以上）設定となっています。</span>
+                </li>
+                <li>
+                    <strong>対応端末：Android スマートフォン / タブレット</strong><br>
+                    <span style="font-size: 0.85rem; color: var(--text-sub);">※Android 8.0 以上推奨。Google アカウントでのログインが必要です。</span>
+                </li>
+                <li>
+                    <strong>テスト期間・参加費用：完全無料</strong><br>
+                    <span style="font-size: 0.85rem; color: var(--text-sub);">課金なしで全シナリオ・全機能をお試しいただけます。</span>
+                </li>
+            </ul>
+
+            <div class="notice-appeal">
+                <strong>💡 テスター様へのお願い（重要）</strong><br>
+                Google Play の公開要件により、テスター様がインストール後 <strong>「14日間」アンインストールせずに端末に保持</strong> していただけますと、製品版としての正式リリース申請が可能になります。プレイの合間、ぜひ14日間置いておいていただけますと開発チーム一同大変助かります！🙇‍♂️
+            </div>
+        </section>
+
+        <!-- CTA ボタン -->
+        <div class="cta-container">
+            <a href="https://play.google.com/apps/testing/com.ndk.magiapilgrims" target="_blank" rel="noopener noreferrer" class="btn-playstore">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+                </svg>
+                <span>Google Play でテストプレイに参加する</span>
+            </a>
+            <div style="text-align: center; margin-top: 8px; font-size: 0.8rem; color: var(--text-muted);">
+                ※Google側の審査完了後、上記ボタンから直接テスト版をダウンロード可能になります。
+            </div>
+        </div>
+
+        <!-- スクリーンショット ギャラリー -->
+        <section style="margin-top: 36px;">
+            <div class="section-heading">
+                <span>ゲーム画面スクリーンショット</span>
+                <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 400;">（スワイプで閲覧・タップで拡大）</span>
+            </div>
+            <div class="screenshot-carousel">
+                <div class="shot-card" onclick="openModal(this)">
+                    <img src="./lp/img/01_boss.png" alt="強大なボスとの総力戦">
+                </div>
+                <div class="shot-card" onclick="openModal(this)">
+                    <img src="./lp/img/04_battle.png" alt="リアルタイムアクティブバトル">
+                </div>
+                <div class="shot-card" onclick="openModal(this)">
+                    <img src="./lp/img/03_map.png" alt="六角形の廃墟マップ探索">
+                </div>
+                <div class="shot-card" onclick="openModal(this)">
+                    <img src="./lp/img/07_relic.png" alt="記憶の欠片レリクス装備">
+                </div>
+                <div class="shot-card" onclick="openModal(this)">
+                    <img src="./lp/img/06_build.png" alt="レベル・宝石・自分だけの最強育成">
+                </div>
+                <div class="shot-card" onclick="openModal(this)">
+                    <img src="./lp/img/08_lane.png" alt="隊列とAUTOの采配">
+                </div>
+                <div class="shot-card" onclick="openModal(this)">
+                    <img src="./lp/img/05_talk.png" alt="少女たちの素顔と掛け合い">
+                </div>
+                <div class="shot-card" onclick="openModal(this)">
+                    <img src="./lp/img/02_dawn.png" alt="廃墟に差す夜明け">
+                </div>
+            </div>
+        </section>
+
+        <!-- このゲームについて -->
+        <section class="about-section">
+            <h2 class="section-heading" style="margin-bottom: 12px;">ゲーム概要 & ストーリー</h2>
+            <div class="catchphrase">
+                裁きの日は、12月21日。<br>
+                滅びゆく街で、少女たちは戦う。失った記憶の、意味を知るために――。
+            </div>
+
+            <p class="desc-paragraph">
+文明は崩れ、街は廃墟と化した。鉛色の空には鴉が舞い、沈黙だけが積もっていく。
+そこに立つのは、人類最後の守り手――魔法少女たち。だが彼女たちは、大切な「記憶」を失っていた。
+
+自分は、何者なのか。なぜ、戦うのか。
+そしてすべてが終わる"裁きの日"までに、答えへたどり着けるのか。
+
+いま、少女たちの巡礼（ピルグリム）がはじまる。
+            </p>
+
+            <h3 style="font-size: 1.15rem; color: #fff; margin: 24px 0 16px;">■ ゲームの特徴</h3>
+
+            <div class="feature-block">
+                <div class="feature-title">▶ 手に汗握る、リアルタイムアクティブバトル</div>
+                <div class="feature-text">戦闘は止まらないリアルタイム制で進行する。誰が前に出て、誰を庇うのか――その立ち回りそのものに、一人ひとりの性格がにじむ。ここぞの場面はタップで必殺技を叩き込み、仲間と連携して切り抜けろ。</div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-title">▶ アルカナを重ね、一気に駆け抜けるローグライト</div>
+                <div class="feature-text">道中で引くタロット（アルカナ）は、強力なバフを授けてくれる。選び、重ね、組み合わせるほど火力は跳ね上がり、少女たちは加速度的に強くなる。画面を薙ぎ払う爽快感と、「強くなっていく」確かな手応え。引きの運さえ、戦略のうち。</div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-title">▶ 記憶の欠片"レリクス"で、自分だけの育成</div>
+                <div class="feature-text">失われた記憶の断片＝レリクスを装備してキャラクターを強化。宝石を組み込み、合成・強化で理想のビルドを磨き上げる。組み合わせは無数。あなただけの最強が生まれる。</div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-title">▶ ヘクスマップに宿る、彼女たちの"人間らしさ"</div>
+                <div class="feature-text">廃墟の街は六角形（ヘクス）のマスで区切られたマップ。道を選び、戦い、少しずつ奥へ進んでいく。その道中、少女たちはふと言葉を交わす。戦いとは関係のない、他愛ない掛け合い。その何気ない一言ひとことに、彼女たちが確かに"生きて"いることを感じてほしい。</div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-title">▶ 失われることもある、かけがえのない絆</div>
+                <div class="feature-text">仲間は、ただのコマではない。心が折れ、ある出来事を経て、彼女たちは永遠に去ってしまうこともある。誰を連れ、誰を守るのか。あなたの選択が、物語の結末を変えていく。</div>
+            </div>
+
+            <!-- 基本仕様グリッド -->
+            <div class="spec-grid">
+                <div class="spec-card">
+                    <div class="spec-title">🔒 データの安全性</div>
+                    <div class="spec-desc">個人情報の収集は一切行いません。通信はすべて暗号化（HTTPS）され、ゲームバランス分析用の匿名IDのみを安全に取り扱います。</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-title">🎮 プレイ環境</div>
+                    <div class="spec-desc">一人でじっくり遊べる完全シングルプレイRPG。スタミナ制限なしでいつでも好きなだけ探索可能です。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- フッター -->
+        <footer class="footer">
+            <p>
+                <a href="./privacy.html">プライバシーポリシー</a>
+                <span>|</span>
+                <a href="https://play.google.com/apps/testing/com.ndk.magiapilgrims">Google Play テスター参加</a>
+            </p>
+            <p style="margin-top: 12px;">製作：長沢電子工務店（NDK）</p>
+            <p style="margin-top: 4px; font-size: 0.75rem;">© 2026 長沢電子工務店. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+    <!-- 画像拡大モーダル -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script>
+        function openModal(card) {
+            const img = card.querySelector('img');
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = img.src;
+            modal.style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
